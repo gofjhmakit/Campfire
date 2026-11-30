@@ -48,7 +48,7 @@ From a checkout:
 ```sh
 git clone <repository URL> Campfire
 cd Campfire
-pipx install --python python3.14 .     # any Python >= 3.11
+pipx install --python python3 .        # any Python >= 3.11
 ```
 
 This installs the `campfire` command into `~/.local/bin`. If that directory
@@ -364,6 +364,7 @@ These are not automated:
 
 | Problem | Fix |
 |---|---|
+| `campfire` stops starting after a Homebrew or system Python upgrade ("specified the interpreter … which is not an executable command") | pipx's environment still points to the removed Python. Rebuild it with `pipx reinstall --python python3 campfire`. |
 | "Bandcamp rejected the Subsonic credentials" | Regenerate them in Fan Settings → Subsonic and run `campfire login` again. Bandcamp's beta answers bad credentials with an empty HTTP 500, so this message can also appear during a Bandcamp outage. |
 | "mpv not found" | Install mpv, or set `playback.mpv_path` to its full path. |
 | "Could not reach Bandcamp" | Check your network. The cached library stays browsable. |
